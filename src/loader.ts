@@ -31,7 +31,7 @@ export class LoaderApi extends Service {
 
   async mount(file: string) {
     const resolved = resolvePluginPath(file, this.appRoot ?? process.cwd());
-    const fiber = await mountPlugin(this.ctx, resolved);
+    const { fiber } = await mountPlugin(this.ctx, resolved);
     const name = fiber.name || file;
     this.files.set(name, resolved);
     if (isActive(fiber)) this.persistAdd(resolved);
@@ -119,11 +119,16 @@ export async function importPlugin(file: string): Promise<Plugin> {
   return plugin;
 }
 
+/**
+ * Mount a plugin file and wait until its fiber settles. The fiber is wrapped in an
+ * object because a Cordis fiber is thenable: returning it from an async function
+ * would resolve to the plugin instance instead of the fiber.
+ */
 export async function mountPlugin(ctx: Context, file: string) {
   const plugin = await importPlugin(file);
-  const fiber = await ctx.plugin(plugin);
-  await fiber.await();
-  return fiber;
+  const fiber = ctx.plugin(plugin);
+  await fiber;
+  return { fiber };
 }
 
 export function isActive(fiber: { state: FiberState }): boolean {
