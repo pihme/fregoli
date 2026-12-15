@@ -15,7 +15,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "cordis": "^4.0.0-rc.14"
+    "cordis": "^4.0.0-rc.15"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
