@@ -42,7 +42,7 @@ test("mounting a plugin draws on the canvas without restart", async () => {
   try {
     const before = await (await fetch(`http://127.0.0.1:${port}/`)).text();
     assert.doesNotMatch(before, /hello-canvas/);
-    const fiber = await mountPlugin(ctx, draw);
+    const { fiber } = await mountPlugin(ctx, draw);
     assert.equal(isActive(fiber), true);
     const after = await (await fetch(`http://127.0.0.1:${port}/`)).text();
     assert.match(after, /hello-canvas/);

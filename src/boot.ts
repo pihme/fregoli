@@ -44,7 +44,7 @@ export async function boot(options: BootOptions = {}): Promise<Context> {
   }
   for (const file of cfg.plugins) {
     const resolved = resolve(appRoot, file);
-    const fiber = await mountPlugin(ctx, resolved);
+    const { fiber } = await mountPlugin(ctx, resolved);
     api?.track(fiber.name || resolved, resolved);
   }
   return ctx;
