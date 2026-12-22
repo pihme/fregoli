@@ -11,12 +11,12 @@ Fregoli is distributed as source (`fregoli-src.tar.gz` on each GitHub Release) a
 | [@esbuild/linux-x64](https://www.npmjs.com/package/@esbuild/linux-x64/v/0.28.2) | 0.28.2 | MIT |
 | [@standard-schema/spec](https://www.npmjs.com/package/@standard-schema/spec/v/1.1.0) | 1.1.0 | MIT |
 | [@types/node](https://www.npmjs.com/package/@types/node/v/26.6.12) | 26.6.12 | MIT |
-| [@typescript/typescript-linux-x64](https://www.npmjs.com/package/@typescript/typescript-linux-x64/v/7.0.2) | 7.0.2 | Apache-2.0 |
+| [@typescript/typescript-linux-x64](https://www.npmjs.com/package/@typescript/typescript-linux-x64/v/7.1.2) | 7.1.2 | Apache-2.0 |
 | [cordis](https://www.npmjs.com/package/cordis/v/4.0.0-rc.15) | 4.0.0-rc.15 | MIT |
 | [cosmokit](https://www.npmjs.com/package/cosmokit/v/1.8.1) | 1.8.1 | MIT |
 | [esbuild](https://www.npmjs.com/package/esbuild/v/0.28.2) | 0.28.2 | MIT |
-| [tsx](https://www.npmjs.com/package/tsx/v/4.23.15) | 4.23.15 | MIT |
-| [typescript](https://www.npmjs.com/package/typescript/v/7.0.2) | 7.0.2 | Apache-2.0 |
+| [tsx](https://www.npmjs.com/package/tsx/v/4.23.16) | 4.23.16 | MIT |
+| [typescript](https://www.npmjs.com/package/typescript/v/7.1.2) | 7.1.2 | Apache-2.0 |
 | [undici-types](https://www.npmjs.com/package/undici-types/v/8.9.0) | 8.9.0 | MIT |
 
 **Base image.** The Dockerfile builds on `node:26-alpine`, which contains Node.js, npm and Alpine Linux packages, each under its own license. This project doesn't publish an image; if you distribute one, its obligations are yours.
@@ -97,7 +97,7 @@ MIT License
     SOFTWARE
 ```
 
-### @typescript/typescript-linux-x64 7.0.2
+### @typescript/typescript-linux-x64 7.1.2
 
 Apache-2.0.
 
@@ -667,7 +667,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### tsx 4.23.15
+### tsx 4.23.16
 
 MIT.
 
@@ -697,7 +697,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### typescript 7.0.2
+### typescript 7.1.2
 
 Apache-2.0.
 
