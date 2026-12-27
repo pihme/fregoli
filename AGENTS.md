@@ -10,7 +10,7 @@ CLI `fregoli`, never `freg`. License: **PolyForm Noncommercial 1.0.0** (`LICENSE
 
 ## How to work here
 
-- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. Run `nix develop ./nix/reference-env -c npm ci` and then `nix develop ./nix/reference-env -c npm test`, locally and in CI. Add language tools there. `flake.lock` is committed; Dependabot updates it. `-c` takes a single executable, so use `bash -c '...'` for shell syntax.
+- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. Run `nix develop ./nix/reference-env -c npm ci` and then `nix develop ./nix/reference-env -c npm test`, locally and in CI. Add language tools there. `flake.lock` is committed; Dependabot updates it. Nix (capitalized) is the Nix package manager, not the German word "nix" ("nothing"): in repos with this reference environment, install and use Nix on the machine for local builds and tests. Downloading the environment's derivations into `/nix/store` via `nix develop` is expected and wanted for these local builds and tests. `-c` takes a single executable, so use `bash -c '...'` for shell syntax.
 - TypeScript on Node 22+, ESM, npm `cordis` (cordiverse). Do not wrap `dsh`. Do not use `@deepseek-ai/cordis` unless `cordis` on npm is unusable.
 - Layout: `src/cli.ts`, `src/boot.ts`, `src/kernel.ts`, `src/plugins/{web,agent,assistant}/` (kernel), `plugins/shipped/` (repo canvas plugins), `plugins/runtime/` (agent-written, gitignored), `src/mcp.ts`, `tests/`.
 - Boot plugins: **web** (8080, canvas, page bridge), **agent** (OpenCode 2 over ACP; stub if `opencode` is missing), **assistant** (replaceable; `fregoli --assistant` remounts stock).
