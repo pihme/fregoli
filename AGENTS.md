@@ -10,7 +10,7 @@ CLI `fregoli`, never `freg`. License: **PolyForm Noncommercial 1.0.0** (`LICENSE
 
 ## How to work here
 
-- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. Run `nix develop ./nix/reference-env -c npm ci` and then `nix develop ./nix/reference-env -c npm test`, locally and in CI. Add language tools there. `flake.lock` is committed; Dependabot updates it.
+- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. Run `nix develop ./nix/reference-env -c npm ci` and then `nix develop ./nix/reference-env -c npm test`, locally and in CI. Add language tools there. `flake.lock` is committed; Dependabot updates it. `-c` takes a single executable, so use `bash -c '...'` for shell syntax.
 - TypeScript on Node 22+, ESM, npm `cordis` (cordiverse). Do not wrap `dsh`. Do not use `@deepseek-ai/cordis` unless `cordis` on npm is unusable.
 - Layout: `src/cli.ts`, `src/boot.ts`, `src/kernel.ts`, `src/plugins/{web,agent,assistant}/` (kernel), `plugins/shipped/` (repo canvas plugins), `plugins/runtime/` (agent-written, gitignored), `src/mcp.ts`, `tests/`.
 - Boot plugins: **web** (8080, canvas, page bridge), **agent** (OpenCode 2 over ACP; stub if `opencode` is missing), **assistant** (replaceable; `fregoli --assistant` remounts stock).
@@ -34,6 +34,12 @@ CLI `fregoli`, never `freg`. License: **PolyForm Noncommercial 1.0.0** (`LICENSE
 - In-process tool sandbox (the habitat wall is the box when deployed)
 
 Decided in SPEC.md (do not reopen): Cordis kernel, OpenCode 2 over ACP as the in-app agent (this replaced Grok CLI), assistant replaceable/removable, DOM page bridge, no WASM.
+
+## Verify before claiming
+
+- Run the command and cite its actual output; do not infer a result from reading code. For a bug fix, check that the test fails without the fix. State explicitly what could not be verified instead of implying it passed.
+- After any push, run `git rev-list --count origin/<branch>..HEAD` and report the branch as pushed only when it prints `0`.
+- Before `git reset --hard` or `git rebase`, record `git rev-parse HEAD`, so committed work is not lost.
 
 ## Team rules
 
